@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediksi Togel Lengkap</title>
+    <title>Prediksi Togel Lengkap | Premium Edition</title>
     <style>
         /* Reset dan variabel */
         :root {
@@ -28,35 +28,85 @@
             font-family: 'Rajdhani', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
+        /* ========== PERUBAHAN: VIDEO BACKGROUND ========== */
         body {
-            background-color: var(--dark-bg);
-            background-image: radial-gradient(circle at 25% 25%, #1a1a2e 0%, var(--dark-bg) 70%);
+            background: #000000;
             padding: 20px;
             min-height: 100vh;
             color: var(--text-color);
+            position: relative;
+        }
+        
+        /* Video background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        
+        /* Overlay gelap agar teks terbaca (tanpa blur) */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* ========== PERUBAHAN: JUDUL DENGAN WARNA GRADASI BERGERAK ========== */
+        .app-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff, #ff0000);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbowText 5s linear infinite;
+            text-shadow: none;
+        }
+        
+        /* Animasi teks pelangi bergerak */
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Animasi border pelangi bergerak */
+        @keyframes rainbowBorder {
+            0% { border-color: #ff0000; box-shadow: 0 0 5px #ff0000; }
+            17% { border-color: #ff8800; box-shadow: 0 0 8px #ff8800; }
+            33% { border-color: #ffff00; box-shadow: 0 0 8px #ffff00; }
+            50% { border-color: #00ff00; box-shadow: 0 0 8px #00ff00; }
+            67% { border-color: #0088ff; box-shadow: 0 0 8px #0088ff; }
+            83% { border-color: #8800ff; box-shadow: 0 0 8px #8800ff; }
+            100% { border-color: #ff0000; box-shadow: 0 0 5px #ff0000; }
         }
         
         /* Container utama */
         .main-container {
             max-width: 800px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
         
         /* Header dan navigasi */
         .app-header {
             text-align: center;
             margin-bottom: 30px;
-        }
-        
-        .app-title {
-            color: var(--primary-color);
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5),
-                         0 0 20px rgba(79, 195, 247, 0.3);
-            margin-bottom: 15px;
         }
         
         .nav-tabs {
@@ -82,10 +132,13 @@
             max-width: 200px;
         }
         
+        /* ========== PERUBAHAN: TAB AKTIF DENGAN BORDER BERGERAK ========== */
         .nav-tab.active {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
             box-shadow: 0 0 15px rgba(79, 195, 247, 0.4);
+            border: 1px solid;
+            animation: rainbowBorder 2s ease infinite;
         }
         
         .nav-tab:hover:not(.active) {
@@ -115,7 +168,8 @@
                         0 0 40px rgba(79, 195, 247, 0.05),
                         0 0 80px rgba(79, 195, 247, 0.03);
             padding: 30px;
-            border: 1px solid rgba(79, 195, 247, 0.1);
+            border: 1px solid;
+            animation: rainbowBorder 4s ease infinite;
             backdrop-filter: blur(8px);
             position: relative;
             overflow: hidden;
@@ -139,18 +193,22 @@
             100% { transform: rotate(360deg); }
         }
         
+        /* ========== PERUBAHAN: WARNA JUDUL H1 GRADASI BERGERAK ========== */
         h1 {
-            color: var(--primary-color);
             text-align: center;
             margin-bottom: 15px;
             font-size: 28px;
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5),
-                         0 0 20px rgba(79, 195, 247, 0.3);
             position: relative;
             padding-bottom: 10px;
+            background: linear-gradient(90deg, #ff8800, #ffff00, #00ff00, #0088ff, #8800ff, #ff0000, #ff8800);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbowText 6s linear infinite;
         }
         
         h1::after {
@@ -164,14 +222,19 @@
             border-radius: 100%;
         }
         
+        /* ========== PERUBAHAN: TANGGAL DENGAN WARNA GRADASI ========== */
         .date {
             text-align: center;
             margin-bottom: 25px;
             font-weight: 500;
-            color: #b0bec5;
             font-size: 16px;
             letter-spacing: 0.5px;
-            text-shadow: 0 0 5px rgba(176, 190, 197, 0.3);
+            background: linear-gradient(90deg, #ffd966, #ff9966, #ff66cc, #66ccff, #ffd966);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbowText 3s linear infinite;
         }
         
         /* Gaya untuk tab Prediksi Togel PNG dan IDN */
@@ -731,6 +794,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Video Background Bergerak -->
+    <video class="video-background" autoplay loop muted playsinline>
+        <source src="https://videos.pexels.com/video-files/34394738/14570660_1920_1080_24fps.mp4" type="video/mp4">
+        Browser Anda tidak mendukung video background.
+    </video>
+
     <div class="main-container">
         <header class="app-header">
             <h1 class="app-title">Prediksi Togel Lengkap</h1>
@@ -1080,7 +1149,7 @@
             const allMarkets = Array.from(marketSelect.options).map(option => ({
                 value: option.value,
                 text: option.text
-            })).filter(option => option.value !== ""); // Exclude placeholder option
+            })).filter(option => option.value !== "");
             
             // Daftar pasaran yang menggunakan 5D
             const markets5D = ['TOTOMACAU 5D SORE', 'TOTOMACAU 5D MALAM'];
@@ -1094,34 +1163,24 @@
             const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
                           'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             
-            // Fungsi untuk mengubah format tanggal dari input date ke format Indonesia
             function formatCustomDate(dateString) {
                 const date = new Date(dateString);
                 const dayName = days[date.getDay()];
                 const day = date.getDate();
                 const month = months[date.getMonth()];
                 const year = date.getFullYear();
-                
                 return `Hari ${dayName}, ${day} ${month} ${year}`;
             }
             
-            // Fungsi untuk memperbarui tampilan tanggal
             function updateDateDisplay() {
                 let dateText;
-                
                 if (autoDateRadio.checked) {
                     const date = new Date();
-                    const dayName = days[date.getDay()];
-                    const day = date.getDate();
-                    const month = months[date.getMonth()];
-                    const year = date.getFullYear();
-                    
-                    dateText = `Hari ${dayName}, ${day} ${month} ${year}`;
+                    dateText = `Hari ${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                 } else {
                     if (customDateInput.value) {
                         dateText = formatCustomDate(customDateInput.value);
                     } else {
-                        // Jika manual date dipilih tapi belum ada input, gunakan tanggal hari ini
                         const today = new Date();
                         const yyyy = today.getFullYear();
                         const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -1130,25 +1189,19 @@
                         dateText = formatCustomDate(customDateInput.value);
                     }
                 }
-                
-                // Update elemen tanggal di header
                 document.getElementById('currentDatePng').textContent = dateText;
-                
                 return dateText;
             }
             
-            // Fungsi untuk menyimpan prediksi ke localStorage
             function savePredictionsToStorage(predictions) {
                 localStorage.setItem('togelPredictionsPng', JSON.stringify(predictions));
             }
             
-            // Fungsi untuk memuat prediksi dari localStorage
             function loadPredictionsFromStorage() {
                 const saved = localStorage.getItem('togelPredictionsPng');
                 return saved ? JSON.parse(saved) : {};
             }
             
-            // Fungsi untuk menghasilkan angka acak unik
             function generateUniqueNumbers(count, digits, existingNumbers = []) {
                 let numbers = [];
                 while(numbers.length < count) {
@@ -1156,8 +1209,6 @@
                     for(let j = 0; j < digits; j++) {
                         num += Math.floor(Math.random() * 10);
                     }
-                    
-                    // Cek duplikat
                     if (!existingNumbers.includes(num) && !numbers.includes(num)) {
                         numbers.push(num);
                     }
@@ -1165,14 +1216,11 @@
                 return numbers;
             }
             
-            // Fungsi untuk menghasilkan angka kembar unik untuk Invest Twin
             function generateUniqueTwinNumbers(count, existingNumbers = []) {
                 let twins = [];
                 while(twins.length < count) {
                     const num = Math.floor(Math.random() * 10);
                     const twin = num.toString() + num.toString();
-                    
-                    // Cek duplikat
                     if (!existingNumbers.includes(twin) && !twins.includes(twin)) {
                         twins.push(twin);
                     }
@@ -1180,30 +1228,21 @@
                 return twins;
             }
             
-            // Fungsi untuk mengacak shio unik
             function generateUniqueShios(existingShios = []) {
                 let result = [];
                 const availableShios = [...shios];
-                
-                // Hapus shio yang sudah ada
                 existingShios.forEach(shio => {
                     const index = availableShios.indexOf(shio);
-                    if (index > -1) {
-                        availableShios.splice(index, 1);
-                    }
+                    if (index > -1) availableShios.splice(index, 1);
                 });
-                
-                // Pilih 3 shio acak yang berbeda
                 while(result.length < 3 && availableShios.length > 0) {
                     const randomIndex = Math.floor(Math.random() * availableShios.length);
                     result.push(availableShios[randomIndex]);
                     availableShios.splice(randomIndex, 1);
                 }
-                
                 return result;
             }
             
-            // Fungsi untuk membuat format prediksi dengan validasi
             function createPredictionText(market) {
                 const currentDate = updateDateDisplay();
                 const bbfs = generateUniqueNumbers(1, 7)[0];
@@ -1211,94 +1250,45 @@
                 const d4Numbers = generateUniqueNumbers(4, 4).join(' ');
                 const d3Numbers = generateUniqueNumbers(4, 3).join(' ');
                 const d2Numbers = generateUniqueNumbers(10, 2).join(' ');
-                
-                // Generate Colok Bebas (1 digit)
                 const colokBebas = generateUniqueNumbers(2, 1).join(' / ');
-                
-                // Generate Colok Bebas 2D (2 digit) - pastikan tidak ada digit yang sama dengan Colok Bebas
                 const colokBebasDigits = colokBebas.replace(/[^0-9]/g, '').split('');
                 let colokBebas2d;
                 let valid2d = false;
-                
                 while (!valid2d) {
                     const temp2d = generateUniqueNumbers(3, 2);
-                    // Cek apakah ada digit dari Colok Bebas di Colok Bebas 2D
-                    const hasDuplicate = temp2d.some(num => 
-                        colokBebasDigits.some(digit => num.includes(digit))
-                    );
-                    
+                    const hasDuplicate = temp2d.some(num => colokBebasDigits.some(digit => num.includes(digit)));
                     if (!hasDuplicate) {
                         colokBebas2d = temp2d.join(' / ');
                         valid2d = true;
                     }
                 }
-                
-                // Generate Shio unik
                 const shioValues = generateUniqueShios().join(' / ');
-                
-                // Generate Invest Twin (angka kembar) yang unik
                 const investTwin = generateUniqueTwinNumbers(3).join(' / ');
                 
-                // Cek apakah pasaran ini menggunakan 5D
                 if (markets5D.includes(market)) {
                     const d5Numbers = generateUniqueNumbers(4, 5).join(' ');
-                    return `Prediksi ${market}
-${currentDate}
-BBFS Kuat : ${bbfs}
-Angka Ikut : ${amaic}
-5D (BB) : ${d5Numbers}
-4D (BB) : ${d4Numbers}
-3D (BB) : ${d3Numbers}
-2D (BB) : ${d2Numbers}
-Colok Bebas : ${colokBebas}
-Colok Bebas 2D : ${colokBebas2d}
-Colok Shio : ${shioValues}
-Invest Twin : ${investTwin}
-Biasakan UPS - Utamakan Prediksi Sendiri`;
+                    return `Prediksi ${market}\n${currentDate}\nBBFS Kuat : ${bbfs}\nAngka Ikut : ${amaic}\n5D (BB) : ${d5Numbers}\n4D (BB) : ${d4Numbers}\n3D (BB) : ${d3Numbers}\n2D (BB) : ${d2Numbers}\nColok Bebas : ${colokBebas}\nColok Bebas 2D : ${colokBebas2d}\nColok Shio : ${shioValues}\nInvest Twin : ${investTwin}\nBiasakan UPS - Utamakan Prediksi Sendiri`;
                 }
-                // Format standar untuk semua pasaran lainnya (termasuk HOKIDRAW)
-                else {
-                    return `Prediksi ${market}
-${currentDate}
-BBFS Kuat : ${bbfs}
-Angka Ikut : ${amaic}
-4D (BB) : ${d4Numbers}
-3D (BB) : ${d3Numbers}
-2D (BB) : ${d2Numbers}
-Colok Bebas : ${colokBebas}
-Colok Bebas 2D : ${colokBebas2d}
-Colok Shio : ${shioValues}
-Invest Twin : ${investTwin}
-Biasakan UPS - Utamakan Prediksi Sendiri`;
-                }
+                return `Prediksi ${market}\n${currentDate}\nBBFS Kuat : ${bbfs}\nAngka Ikut : ${amaic}\n4D (BB) : ${d4Numbers}\n3D (BB) : ${d3Numbers}\n2D (BB) : ${d2Numbers}\nColok Bebas : ${colokBebas}\nColok Bebas 2D : ${colokBebas2d}\nColok Shio : ${shioValues}\nInvest Twin : ${investTwin}\nBiasakan UPS - Utamakan Prediksi Sendiri`;
             }
             
-            // Fungsi untuk memperbarui prediksi
             function updatePrediction() {
                 const selectedMarket = marketSelect.value;
                 if (!selectedMarket) return;
-                
                 const predictions = loadPredictionsFromStorage();
                 const currentDate = updateDateDisplay();
-                
-                // Jika sudah ada di storage, periksa apakah tanggalnya sama
                 if (predictions[selectedMarket]) {
                     const storedPrediction = predictions[selectedMarket];
-                    // Ekstrak tanggal dari prediksi yang tersimpan
                     const storedDateMatch = storedPrediction.match(/Prediksi .+\n(.+)\n/);
-                    
                     if (storedDateMatch && storedDateMatch[1] === currentDate) {
-                        // Jika tanggal sama, gunakan yang ada
                         predictionResult.textContent = storedPrediction;
                     } else {
-                        // Jika tanggal berbeda, buat baru dengan tanggal yang benar
                         const newPrediction = createPredictionText(selectedMarket);
                         predictionResult.textContent = newPrediction;
                         predictions[selectedMarket] = newPrediction;
                         savePredictionsToStorage(predictions);
                     }
                 } else {
-                    // Jika belum ada, buat baru dan simpan ke storage
                     const predictionText = createPredictionText(selectedMarket);
                     predictionResult.textContent = predictionText;
                     predictions[selectedMarket] = predictionText;
@@ -1306,23 +1296,19 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 }
             }
             
-            // Fungsi untuk generate prediksi baru
             function generateNewPrediction() {
                 const selectedMarket = marketSelect.value;
                 if (!selectedMarket) {
                     alert('Silakan pilih pasaran terlebih dahulu');
                     return;
                 }
-                
                 const predictions = loadPredictionsFromStorage();
                 const predictionText = createPredictionText(selectedMarket);
-                
                 predictionResult.textContent = predictionText;
                 predictions[selectedMarket] = predictionText;
                 savePredictionsToStorage(predictions);
             }
             
-            // Fungsi untuk set tanggal ke hari ini (tombol Today)
             function setTodayDate() {
                 const today = new Date();
                 const yyyy = today.getFullYear();
@@ -1333,85 +1319,43 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 updatePrediction();
             }
             
-            // Fungsi untuk copy hasil prediksi
             function copyPrediction() {
                 if (!marketSelect.value) {
                     alert('Silakan pilih pasaran terlebih dahulu');
                     return;
                 }
-                
                 const textToCopy = predictionResult.textContent + "\n\nSelalu Utamakan Prediksi Sendiri";
                 copyToClipboard(textToCopy);
-                
-                // Ubah sementara teks tombol untuk memberi feedback
                 copyBtn.textContent = 'Tersalin!';
-                setTimeout(() => {
-                    copyBtn.textContent = 'Salin Hasil';
-                }, 2000);
+                setTimeout(() => { copyBtn.textContent = 'Salin Hasil'; }, 2000);
             }
             
-            // Fungsi untuk generate prediksi untuk semua pasaran
-            function generateAllPredictions() {
-                const predictions = {};
-                updateDateDisplay();
-                
-                allMarkets.forEach(market => {
-                    predictions[market.value] = createPredictionText(market.value);
-                });
-                
-                savePredictionsToStorage(predictions);
-                return predictions;
-            }
-            
-            // Fungsi untuk copy semua pasaran
             function copyAllPredictions() {
                 let allPredictionsText = '';
                 const currentDate = updateDateDisplay();
-                
-                // Header
                 allPredictionsText += `PREDIKSI TOGEL SEMUA PASARAN\n${currentDate}\n\n`;
-                
-                // Generate atau ambil prediksi yang sudah ada
                 let predictions = loadPredictionsFromStorage();
-                
-                // Jika belum ada prediksi untuk semua pasaran, generate dulu
                 const missingMarkets = allMarkets.filter(market => !predictions[market.value]);
                 if (missingMarkets.length > 0) {
-                    // Generate prediksi untuk pasaran yang belum ada
                     missingMarkets.forEach(market => {
                         predictions[market.value] = createPredictionText(market.value);
                     });
                     savePredictionsToStorage(predictions);
                 }
-                
-                // Gabungkan semua prediksi
                 allMarkets.forEach(market => {
                     allPredictionsText += predictions[market.value] + '\n\n';
                 });
-                
-                // Footer
                 allPredictionsText += 'Selalu Utamakan Prediksi Sendiri';
-                
-                // Copy ke clipboard
                 copyToClipboard(allPredictionsText);
-                
-                // Ubah sementara teks tombol untuk memberi feedback
                 copyAllBtn.textContent = 'Semua Tersalin!';
-                setTimeout(() => {
-                    copyAllBtn.textContent = 'Salin Semua Pasaran';
-                }, 2000);
+                setTimeout(() => { copyAllBtn.textContent = 'Salin Semua Pasaran'; }, 2000);
             }
             
-            // Fungsi untuk filter pasaran berdasarkan pencarian
             function filterMarkets(searchTerm) {
                 const filteredMarkets = allMarkets.filter(market => 
                     market.text.toLowerCase().includes(searchTerm.toLowerCase())
                 );
-                
-                // Kosongkan dropdown
                 marketDropdown.innerHTML = '';
-                
-                // Tambahkan opsi yang sesuai dengan pencarian
                 filteredMarkets.forEach(market => {
                     const option = document.createElement('div');
                     option.className = 'market-option';
@@ -1426,8 +1370,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                     });
                     marketDropdown.appendChild(option);
                 });
-                
-                // Tampilkan dropdown jika ada hasil
                 if (filteredMarkets.length > 0 && searchTerm) {
                     marketDropdown.classList.add('active');
                 } else {
@@ -1435,14 +1377,12 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 }
             }
             
-            // Event listeners
             generateBtn.addEventListener('click', generateNewPrediction);
             marketSelect.addEventListener('change', updatePrediction);
             copyBtn.addEventListener('click', copyPrediction);
             copyAllBtn.addEventListener('click', copyAllPredictions);
             todayBtn.addEventListener('click', setTodayDate);
             
-            // Event listener untuk pencarian
             searchInput.addEventListener('input', function() {
                 const searchTerm = this.value;
                 if (searchTerm) {
@@ -1454,7 +1394,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 filterMarkets(searchTerm);
             });
             
-            // Event listener untuk tombol clear
             searchClear.addEventListener('click', function() {
                 searchInput.value = '';
                 searchClear.style.display = 'none';
@@ -1462,7 +1401,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 filterMarkets('');
             });
             
-            // Event listeners untuk opsi tanggal
             autoDateRadio.addEventListener('change', function() {
                 if (this.checked) {
                     manualDateInput.classList.remove('active');
@@ -1474,10 +1412,8 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
             manualDateRadio.addEventListener('change', function() {
                 if (this.checked) {
                     manualDateInput.classList.add('active');
-                    // Set default value untuk input date jika belum ada
-                    if (!customDateInput.value) {
-                        setTodayDate();
-                    } else {
+                    if (!customDateInput.value) setTodayDate();
+                    else {
                         updateDateDisplay();
                         updatePrediction();
                     }
@@ -1489,22 +1425,14 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 updatePrediction();
             });
             
-            // Inisialisasi
             updateDateDisplay();
-            
-            // Cek apakah ada prediksi yang tersimpan
             const savedPredictions = loadPredictionsFromStorage();
             if (Object.keys(savedPredictions).length === 0) {
-                // Jika tidak ada, buat prediksi default untuk HOKIDRAW
                 const defaultPrediction = createPredictionText('HOKIDRAW');
-                const initialPredictions = {
-                    'HOKIDRAW': defaultPrediction
-                };
-                savePredictionsToStorage(initialPredictions);
+                savePredictionsToStorage({ 'HOKIDRAW': defaultPrediction });
                 marketSelect.value = 'HOKIDRAW';
                 predictionResult.textContent = defaultPrediction;
             } else {
-                // Jika ada, tampilkan prediksi untuk pasaran yang dipilih (default HOKIDRAW)
                 marketSelect.value = 'HOKIDRAW';
                 updatePrediction();
             }
@@ -1526,52 +1454,32 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
             const customDateInput = document.getElementById('customDateInputIdn');
             const todayBtn = document.getElementById('todayBtnIdn');
             
-            // Daftar semua pasaran
             const allMarkets = Array.from(marketSelect.options).map(option => ({
                 value: option.value,
                 text: option.text
-            })).filter(option => option.value !== ""); // Exclude placeholder option
+            })).filter(option => option.value !== "");
             
-            // Daftar pasaran yang menggunakan 5D
             const markets5D = ['TOTOMACAU 5D SORE', 'TOTOMACAU 5D MALAM'];
-            
-            // Daftar shio
             const shios = ['TIKUS', 'KERBAU', 'HARIMAU', 'KELINCI', 'NAGA', 'ULAR', 
                           'KUDA', 'KAMBING', 'MONYET', 'AYAM', 'ANJING', 'BABI'];
-            
-            // Format tanggal
             const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
             const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
                           'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             
-            // Fungsi untuk mengubah format tanggal dari input date ke format Indonesia
             function formatCustomDate(dateString) {
                 const date = new Date(dateString);
-                const dayName = days[date.getDay()];
-                const day = date.getDate();
-                const month = months[date.getMonth()];
-                const year = date.getFullYear();
-                
-                return `Hari ${dayName}, ${day} ${month} ${year}`;
+                return `Hari ${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
             }
             
-            // Fungsi untuk memperbarui tampilan tanggal
             function updateDateDisplay() {
                 let dateText;
-                
                 if (autoDateRadio.checked) {
                     const date = new Date();
-                    const dayName = days[date.getDay()];
-                    const day = date.getDate();
-                    const month = months[date.getMonth()];
-                    const year = date.getFullYear();
-                    
-                    dateText = `Hari ${dayName}, ${day} ${month} ${year}`;
+                    dateText = `Hari ${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                 } else {
                     if (customDateInput.value) {
                         dateText = formatCustomDate(customDateInput.value);
                     } else {
-                        // Jika manual date dipilih tapi belum ada input, gunakan tanggal hari ini
                         const today = new Date();
                         const yyyy = today.getFullYear();
                         const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -1580,80 +1488,54 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                         dateText = formatCustomDate(customDateInput.value);
                     }
                 }
-                
-                // Update elemen tanggal di header
                 document.getElementById('currentDateIdn').textContent = dateText;
-                
                 return dateText;
             }
             
-            // Fungsi untuk menyimpan prediksi ke localStorage
             function savePredictionsToStorage(predictions) {
                 localStorage.setItem('togelPredictionsIdn', JSON.stringify(predictions));
             }
             
-            // Fungsi untuk memuat prediksi dari localStorage
             function loadPredictionsFromStorage() {
                 const saved = localStorage.getItem('togelPredictionsIdn');
                 return saved ? JSON.parse(saved) : {};
             }
             
-            // Fungsi untuk menghasilkan angka acak unik
             function generateUniqueNumbers(count, digits, existingNumbers = []) {
                 let numbers = [];
                 while(numbers.length < count) {
                     let num = '';
-                    for(let j = 0; j < digits; j++) {
-                        num += Math.floor(Math.random() * 10);
-                    }
-                    
-                    // Cek duplikat
-                    if (!existingNumbers.includes(num) && !numbers.includes(num)) {
-                        numbers.push(num);
-                    }
+                    for(let j = 0; j < digits; j++) num += Math.floor(Math.random() * 10);
+                    if (!existingNumbers.includes(num) && !numbers.includes(num)) numbers.push(num);
                 }
                 return numbers;
             }
             
-            // Fungsi untuk menghasilkan angka kembar unik untuk Invest Twin
             function generateUniqueTwinNumbers(count, existingNumbers = []) {
                 let twins = [];
                 while(twins.length < count) {
                     const num = Math.floor(Math.random() * 10);
                     const twin = num.toString() + num.toString();
-                    
-                    // Cek duplikat
-                    if (!existingNumbers.includes(twin) && !twins.includes(twin)) {
-                        twins.push(twin);
-                    }
+                    if (!existingNumbers.includes(twin) && !twins.includes(twin)) twins.push(twin);
                 }
                 return twins;
             }
             
-            // Fungsi untuk mengacak shio unik
             function generateUniqueShios(existingShios = []) {
                 let result = [];
                 const availableShios = [...shios];
-                
-                // Hapus shio yang sudah ada
                 existingShios.forEach(shio => {
                     const index = availableShios.indexOf(shio);
-                    if (index > -1) {
-                        availableShios.splice(index, 1);
-                    }
+                    if (index > -1) availableShios.splice(index, 1);
                 });
-                
-                // Pilih 3 shio acak yang berbeda
                 while(result.length < 3 && availableShios.length > 0) {
                     const randomIndex = Math.floor(Math.random() * availableShios.length);
                     result.push(availableShios[randomIndex]);
                     availableShios.splice(randomIndex, 1);
                 }
-                
                 return result;
             }
             
-            // Fungsi untuk membuat format prediksi dengan validasi
             function createPredictionText(market) {
                 const currentDate = updateDateDisplay();
                 const bbfs = generateUniqueNumbers(1, 7)[0];
@@ -1661,94 +1543,45 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 const d4Numbers = generateUniqueNumbers(4, 4).join(' ');
                 const d3Numbers = generateUniqueNumbers(4, 3).join(' ');
                 const d2Numbers = generateUniqueNumbers(10, 2).join(' ');
-                
-                // Generate Colok Bebas (1 digit)
                 const colokBebas = generateUniqueNumbers(2, 1).join(' / ');
-                
-                // Generate Colok Bebas 2D (2 digit) - pastikan tidak ada digit yang sama dengan Colok Bebas
                 const colokBebasDigits = colokBebas.replace(/[^0-9]/g, '').split('');
                 let colokBebas2d;
                 let valid2d = false;
-                
                 while (!valid2d) {
                     const temp2d = generateUniqueNumbers(3, 2);
-                    // Cek apakah ada digit dari Colok Bebas di Colok Bebas 2D
-                    const hasDuplicate = temp2d.some(num => 
-                        colokBebasDigits.some(digit => num.includes(digit))
-                    );
-                    
+                    const hasDuplicate = temp2d.some(num => colokBebasDigits.some(digit => num.includes(digit)));
                     if (!hasDuplicate) {
                         colokBebas2d = temp2d.join(' / ');
                         valid2d = true;
                     }
                 }
-                
-                // Generate Shio unik
                 const shioValues = generateUniqueShios().join(' / ');
-                
-                // Generate Invest Twin (angka kembar) yang unik
                 const investTwin = generateUniqueTwinNumbers(3).join(' / ');
                 
-                // Cek apakah pasaran ini menggunakan 5D
                 if (markets5D.includes(market)) {
                     const d5Numbers = generateUniqueNumbers(4, 5).join(' ');
-                    return `Prediksi ${market}
-${currentDate}
-BBFS Kuat : ${bbfs}
-Angka Ikut : ${amaic}
-5D (BB) : ${d5Numbers}
-4D (BB) : ${d4Numbers}
-3D (BB) : ${d3Numbers}
-2D (BB) : ${d2Numbers}
-Colok Bebas : ${colokBebas}
-Colok Bebas 2D : ${colokBebas2d}
-Colok Shio : ${shioValues}
-Invest Twin : ${investTwin}
-Biasakan UPS - Utamakan Prediksi Sendiri`;
+                    return `Prediksi ${market}\n${currentDate}\nBBFS Kuat : ${bbfs}\nAngka Ikut : ${amaic}\n5D (BB) : ${d5Numbers}\n4D (BB) : ${d4Numbers}\n3D (BB) : ${d3Numbers}\n2D (BB) : ${d2Numbers}\nColok Bebas : ${colokBebas}\nColok Bebas 2D : ${colokBebas2d}\nColok Shio : ${shioValues}\nInvest Twin : ${investTwin}\nBiasakan UPS - Utamakan Prediksi Sendiri`;
                 }
-                // Format standar untuk semua pasaran lainnya (termasuk HOKIDRAW)
-                else {
-                    return `Prediksi ${market}
-${currentDate}
-BBFS Kuat : ${bbfs}
-Angka Ikut : ${amaic}
-4D (BB) : ${d4Numbers}
-3D (BB) : ${d3Numbers}
-2D (BB) : ${d2Numbers}
-Colok Bebas : ${colokBebas}
-Colok Bebas 2D : ${colokBebas2d}
-Colok Shio : ${shioValues}
-Invest Twin : ${investTwin}
-Biasakan UPS - Utamakan Prediksi Sendiri`;
-                }
+                return `Prediksi ${market}\n${currentDate}\nBBFS Kuat : ${bbfs}\nAngka Ikut : ${amaic}\n4D (BB) : ${d4Numbers}\n3D (BB) : ${d3Numbers}\n2D (BB) : ${d2Numbers}\nColok Bebas : ${colokBebas}\nColok Bebas 2D : ${colokBebas2d}\nColok Shio : ${shioValues}\nInvest Twin : ${investTwin}\nBiasakan UPS - Utamakan Prediksi Sendiri`;
             }
             
-            // Fungsi untuk memperbarui prediksi
             function updatePrediction() {
                 const selectedMarket = marketSelect.value;
                 if (!selectedMarket) return;
-                
                 const predictions = loadPredictionsFromStorage();
                 const currentDate = updateDateDisplay();
-                
-                // Jika sudah ada di storage, periksa apakah tanggalnya sama
                 if (predictions[selectedMarket]) {
                     const storedPrediction = predictions[selectedMarket];
-                    // Ekstrak tanggal dari prediksi yang tersimpan
                     const storedDateMatch = storedPrediction.match(/Prediksi .+\n(.+)\n/);
-                    
                     if (storedDateMatch && storedDateMatch[1] === currentDate) {
-                        // Jika tanggal sama, gunakan yang ada
                         predictionResult.textContent = storedPrediction;
                     } else {
-                        // Jika tanggal berbeda, buat baru dengan tanggal yang benar
                         const newPrediction = createPredictionText(selectedMarket);
                         predictionResult.textContent = newPrediction;
                         predictions[selectedMarket] = newPrediction;
                         savePredictionsToStorage(predictions);
                     }
                 } else {
-                    // Jika belum ada, buat baru dan simpan ke storage
                     const predictionText = createPredictionText(selectedMarket);
                     predictionResult.textContent = predictionText;
                     predictions[selectedMarket] = predictionText;
@@ -1756,23 +1589,19 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 }
             }
             
-            // Fungsi untuk generate prediksi baru
             function generateNewPrediction() {
                 const selectedMarket = marketSelect.value;
                 if (!selectedMarket) {
                     alert('Silakan pilih pasaran terlebih dahulu');
                     return;
                 }
-                
                 const predictions = loadPredictionsFromStorage();
                 const predictionText = createPredictionText(selectedMarket);
-                
                 predictionResult.textContent = predictionText;
                 predictions[selectedMarket] = predictionText;
                 savePredictionsToStorage(predictions);
             }
             
-            // Fungsi untuk set tanggal ke hari ini (tombol Today)
             function setTodayDate() {
                 const today = new Date();
                 const yyyy = today.getFullYear();
@@ -1783,85 +1612,43 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 updatePrediction();
             }
             
-            // Fungsi untuk copy hasil prediksi
             function copyPrediction() {
                 if (!marketSelect.value) {
                     alert('Silakan pilih pasaran terlebih dahulu');
                     return;
                 }
-                
                 const textToCopy = predictionResult.textContent + "\n\nSelalu Utamakan Prediksi Sendiri";
                 copyToClipboard(textToCopy);
-                
-                // Ubah sementara teks tombol untuk memberi feedback
                 copyBtn.textContent = 'Tersalin!';
-                setTimeout(() => {
-                    copyBtn.textContent = 'Salin Hasil';
-                }, 2000);
+                setTimeout(() => { copyBtn.textContent = 'Salin Hasil'; }, 2000);
             }
             
-            // Fungsi untuk generate prediksi untuk semua pasaran
-            function generateAllPredictions() {
-                const predictions = {};
-                updateDateDisplay();
-                
-                allMarkets.forEach(market => {
-                    predictions[market.value] = createPredictionText(market.value);
-                });
-                
-                savePredictionsToStorage(predictions);
-                return predictions;
-            }
-            
-            // Fungsi untuk copy semua pasaran
             function copyAllPredictions() {
                 let allPredictionsText = '';
                 const currentDate = updateDateDisplay();
-                
-                // Header
                 allPredictionsText += `PREDIKSI TOGEL SEMUA PASARAN\n${currentDate}\n\n`;
-                
-                // Generate atau ambil prediksi yang sudah ada
                 let predictions = loadPredictionsFromStorage();
-                
-                // Jika belum ada prediksi untuk semua pasaran, generate dulu
                 const missingMarkets = allMarkets.filter(market => !predictions[market.value]);
                 if (missingMarkets.length > 0) {
-                    // Generate prediksi untuk pasaran yang belum ada
                     missingMarkets.forEach(market => {
                         predictions[market.value] = createPredictionText(market.value);
                     });
                     savePredictionsToStorage(predictions);
                 }
-                
-                // Gabungkan semua prediksi
                 allMarkets.forEach(market => {
                     allPredictionsText += predictions[market.value] + '\n\n';
                 });
-                
-                // Footer
                 allPredictionsText += 'Selalu Utamakan Prediksi Sendiri';
-                
-                // Copy ke clipboard
                 copyToClipboard(allPredictionsText);
-                
-                // Ubah sementara teks tombol untuk memberi feedback
                 copyAllBtn.textContent = 'Semua Tersalin!';
-                setTimeout(() => {
-                    copyAllBtn.textContent = 'Salin Semua Pasaran';
-                }, 2000);
+                setTimeout(() => { copyAllBtn.textContent = 'Salin Semua Pasaran'; }, 2000);
             }
             
-            // Fungsi untuk filter pasaran berdasarkan pencarian
             function filterMarkets(searchTerm) {
                 const filteredMarkets = allMarkets.filter(market => 
                     market.text.toLowerCase().includes(searchTerm.toLowerCase())
                 );
-                
-                // Kosongkan dropdown
                 marketDropdown.innerHTML = '';
-                
-                // Tambahkan opsi yang sesuai dengan pencarian
                 filteredMarkets.forEach(market => {
                     const option = document.createElement('div');
                     option.className = 'market-option';
@@ -1876,8 +1663,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                     });
                     marketDropdown.appendChild(option);
                 });
-                
-                // Tampilkan dropdown jika ada hasil
                 if (filteredMarkets.length > 0 && searchTerm) {
                     marketDropdown.classList.add('active');
                 } else {
@@ -1885,14 +1670,12 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 }
             }
             
-            // Event listeners
             generateBtn.addEventListener('click', generateNewPrediction);
             marketSelect.addEventListener('change', updatePrediction);
             copyBtn.addEventListener('click', copyPrediction);
             copyAllBtn.addEventListener('click', copyAllPredictions);
             todayBtn.addEventListener('click', setTodayDate);
             
-            // Event listener untuk pencarian
             searchInput.addEventListener('input', function() {
                 const searchTerm = this.value;
                 if (searchTerm) {
@@ -1904,7 +1687,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 filterMarkets(searchTerm);
             });
             
-            // Event listener untuk tombol clear
             searchClear.addEventListener('click', function() {
                 searchInput.value = '';
                 searchClear.style.display = 'none';
@@ -1912,7 +1694,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 filterMarkets('');
             });
             
-            // Event listeners untuk opsi tanggal
             autoDateRadio.addEventListener('change', function() {
                 if (this.checked) {
                     manualDateInput.classList.remove('active');
@@ -1924,10 +1705,8 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
             manualDateRadio.addEventListener('change', function() {
                 if (this.checked) {
                     manualDateInput.classList.add('active');
-                    // Set default value untuk input date jika belum ada
-                    if (!customDateInput.value) {
-                        setTodayDate();
-                    } else {
+                    if (!customDateInput.value) setTodayDate();
+                    else {
                         updateDateDisplay();
                         updatePrediction();
                     }
@@ -1939,22 +1718,14 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 updatePrediction();
             });
             
-            // Inisialisasi
             updateDateDisplay();
-            
-            // Cek apakah ada prediksi yang tersimpan
             const savedPredictions = loadPredictionsFromStorage();
             if (Object.keys(savedPredictions).length === 0) {
-                // Jika tidak ada, buat prediksi default untuk HOKIDRAW
                 const defaultPrediction = createPredictionText('HOKIDRAW');
-                const initialPredictions = {
-                    'HOKIDRAW': defaultPrediction
-                };
-                savePredictionsToStorage(initialPredictions);
+                savePredictionsToStorage({ 'HOKIDRAW': defaultPrediction });
                 marketSelect.value = 'HOKIDRAW';
                 predictionResult.textContent = defaultPrediction;
             } else {
-                // Jika ada, tampilkan prediksi untuk pasaran yang dipilih (default HOKIDRAW)
                 marketSelect.value = 'HOKIDRAW';
                 updatePrediction();
             }
@@ -1962,7 +1733,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
         
         // ========== FUNGSI UNTUK GENERATOR SYAIR & ANGKA ==========
         function initSyairAngka() {
-            // Database kata-kata yang lebih besar untuk variasi maksimal
             const kataAwal = ['pagi', 'siang', 'sore', 'malam', 'fajar', 'senja', 'waktu', 'masa', 'hari', 'bulan', 'tahun', 'musim', 'zaman', 'abad', 'detik'];
             const kataBenda = ['bunga', 'bintang', 'bulan', 'matahari', 'awan', 'hujan', 'angin', 'laut', 'gunung', 'sungai', 'pohon', 'burung', 'kupu-kupu', 'pelangi', 'embun', 'fajar', 'senja', 'mimpi', 'harapan', 'cinta', 'kasih', 'rindu', 'kenangan', 'cerita', 'kisah', 'lagu', 'puisi', 'doa', 'air', 'api', 'tanah', 'langit', 'bumi', 'dunia', 'surga', 'taman', 'kebun', 'padang', 'pantai', 'pulau', 'kota', 'desa', 'kampung', 'jalan', 'jembatan', 'rumah', 'istana', 'candi', 'waktu', 'masa'];
             const kataSifat = ['indah', 'cerah', 'tenang', 'damai', 'berseri', 'gemilang', 'suci', 'murni', 'abadi', 'sejati', 'bersinar', 'merekah', 'harum', 'merdu', 'syahdu', 'anggun', 'elok', 'permai', 'jelita', 'menawan', 'cantik', 'tampan', 'gagah', 'perkasa', 'mulia', 'agung', 'megah', 'besar', 'kecil', 'luas', 'sempit', 'tinggi', 'rendah', 'dalam', 'dangkal', 'jauh', 'dekat', 'lama', 'baru', 'tua', 'muda', 'hangat', 'dingin', 'basah', 'kering', 'terang', 'gelap', 'ramai', 'sepi', 'penuh'];
@@ -1971,7 +1741,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
             const kataSambung = ['dan', 'atau', 'serta', 'juga', 'namun', 'tetapi', 'walau', 'meski', 'karena', 'sebab', 'hingga', 'sampai', 'agar', 'untuk', 'demi'];
             const kataDepan = ['di', 'ke', 'dari', 'pada', 'dengan', 'tanpa', 'bersama', 'untuk', 'bagi', 'dalam', 'luar', 'atas', 'bawah', 'depan', 'belakang'];
             
-            // Fungsi untuk random yang lebih baik
             function randomFrom(array) {
                 return array[Math.floor(Math.random() * array.length)];
             }
@@ -1980,7 +1749,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                 return str.charAt(0).toUpperCase() + str.slice(1);
             }
 
-            // Generator syair yang benar-benar random
             function generateRandomLine() {
                 const patterns = [
                     () => `${capitalize(randomFrom(kataBenda))} ${randomFrom(kataSifat)} ${randomFrom(kataDepan)} ${randomFrom(kataAwal)} hari`,
@@ -1999,22 +1767,15 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                     () => `${capitalize(randomFrom(kataDepan))} ${randomFrom(kataAwal)} yang ${randomFrom(kataSifat)}`,
                     () => `${capitalize(randomFrom(kataKerja))} ${randomFrom(kataSambung)} ${randomFrom(kataKerja)} ${randomFrom(kataBenda)}`,
                 ];
-                
                 return randomFrom(patterns)();
             }
 
             window.generateSyair = function() {
-                // Generate 4 baris yang benar-benar random
                 const lines = [];
-                for (let i = 0; i < 4; i++) {
-                    lines.push(generateRandomLine());
-                }
-                
-                // Tambah variasi dengan random suffix
+                for (let i = 0; i < 4; i++) lines.push(generateRandomLine());
                 const suffixes = ['', '', 'lah', 'nya', 'ku', 'mu'];
                 const finalLines = lines.map((line, index) => {
                     if (Math.random() > 0.7 && index % 2 === 1) {
-                        // 30% chance untuk menambah suffix pada baris genap
                         const words = line.split(' ');
                         const lastWord = words[words.length - 1];
                         if (!lastWord.endsWith('lah') && !lastWord.endsWith('nya') && !lastWord.endsWith('ku')) {
@@ -2024,80 +1785,52 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
                     }
                     return line;
                 });
-                
                 const syair = finalLines.join('\n');
                 const resultDiv = document.getElementById('syairResult');
                 resultDiv.classList.remove('placeholder');
                 resultDiv.textContent = syair;
-                
-                // Animasi
                 resultDiv.style.animation = 'none';
-                setTimeout(() => {
-                    resultDiv.style.animation = 'fadeIn 0.5s ease';
-                }, 10);
+                setTimeout(() => { resultDiv.style.animation = 'fadeIn 0.5s ease'; }, 10);
             }
 
             window.generateBBFS = function() {
-                // Generate BBFS (7 digit random)
                 let bbfs = '';
-                for (let i = 0; i < 7; i++) {
-                    bbfs += Math.floor(Math.random() * 10);
-                }
-                
+                for (let i = 0; i < 7; i++) bbfs += Math.floor(Math.random() * 10);
                 const resultDiv = document.getElementById('bbfsResult');
                 resultDiv.classList.remove('placeholder');
                 resultDiv.textContent = bbfs;
-                
-                // Animasi
                 resultDiv.style.animation = 'none';
-                setTimeout(() => {
-                    resultDiv.style.animation = 'fadeIn 0.5s ease';
-                }, 10);
+                setTimeout(() => { resultDiv.style.animation = 'fadeIn 0.5s ease'; }, 10);
             }
 
             window.generateAngkaMain = function() {
-                // Generate Angka Main (5 angka unik dari 0-9)
                 const angkaMain = [];
                 while (angkaMain.length < 5) {
                     const num = Math.floor(Math.random() * 10);
-                    if (!angkaMain.includes(num)) {
-                        angkaMain.push(num);
-                    }
+                    if (!angkaMain.includes(num)) angkaMain.push(num);
                 }
-                
                 const resultDiv = document.getElementById('angkaMainResult');
                 resultDiv.classList.remove('placeholder');
                 resultDiv.textContent = angkaMain.join('-');
-                
-                // Animasi
                 resultDiv.style.animation = 'none';
-                setTimeout(() => {
-                    resultDiv.style.animation = 'fadeIn 0.5s ease';
-                }, 10);
+                setTimeout(() => { resultDiv.style.animation = 'fadeIn 0.5s ease'; }, 10);
             }
 
             window.copySyair = function() {
                 const text = document.getElementById('syairResult').textContent;
-                if (text && !text.includes('Klik "Generate"')) {
-                    copyToClipboard(text);
-                }
+                if (text && !text.includes('Klik "Generate"')) copyToClipboard(text);
             }
 
             window.copyBBFS = function() {
                 const text = document.getElementById('bbfsResult').textContent;
-                if (text && !text.includes('Generate')) {
-                    copyToClipboard(text);
-                }
+                if (text && !text.includes('Generate')) copyToClipboard(text);
             }
 
             window.copyAngkaMain = function() {
                 const text = document.getElementById('angkaMainResult').textContent;
-                if (text && !text.includes('Generate')) {
-                    copyToClipboard(text);
-                }
+                if (text && !text.includes('Generate')) copyToClipboard(text);
             }
             
-            // Generate initial content
             generateSyair();
             generateBBFS();
             generateAngkaMain();
@@ -2108,7 +1841,6 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
             navigator.clipboard.writeText(text).then(() => {
                 showNotification();
             }).catch(err => {
-                // Fallback untuk browser lama
                 const textArea = document.createElement("textarea");
                 textArea.value = text;
                 textArea.style.position = "fixed";
@@ -2136,3 +1868,21 @@ Biasakan UPS - Utamakan Prediksi Sendiri`;
     </script>
 </body>
 </html>
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12') e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) e.preventDefault();
+    if (e.ctrlKey && e.key.toUpperCase() === 'U') e.preventDefault();
+});
+
+setInterval(() => {
+    const before = new Date();
+    debugger;
+    const after = new Date();
+    if (after - before > 100) {
+        document.body.innerHTML = '<h1 style="text-align:center;margin-top:50px;">Akses ditolak</h1>';
+    }
+}, 1000);
+</script>
